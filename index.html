@@ -1,0 +1,919 @@
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ظهور الزراعة والكتابة - سابعة أساسي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tunisian-red': '#E70013',
+                        'tunisian-green': '#00843D',
+                        'sand': '#F5E6C8',
+                        'clay': '#C67C4E',
+                        'stone': '#8B7E74',
+                        'papyrus': '#FDF6E3',
+                        'deep-blue': '#1E3A5F',
+                    },
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                        'naskh': ['Noto Naskh Arabic', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'fade-in': 'fadeIn 1s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FDF8F3;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(231, 0, 19, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(0, 132, 61, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(198, 124, 78, 0.08) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(30, 58, 95, 0.06) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        .arabic-title {
+            font-family: 'Noto Naskh Arabic', serif;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #1E3A5F 0%, #00843D 50%, #C67C4E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .timeline-line {
+            background: linear-gradient(to bottom, #00843D, #C67C4E, #1E3A5F);
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #00843D 0%, #1E3A5F 100%);
+            color: white;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .map-region {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .map-region:hover {
+            filter: brightness(1.2);
+            transform: scale(1.02);
+        }
+        
+        .writing-type {
+            transition: all 0.3s ease;
+        }
+        
+        .writing-type:hover {
+            background-color: #F5E6C8;
+            transform: scale(1.02);
+        }
+        
+        .objective-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .objective-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: currentColor;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #00843D 0%, #1E3A5F 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 132, 61, 0.4);
+        }
+        
+        .pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C67C4E' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .glass-card { background: white; border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-tunisian-red to-tunisian-green flex items-center justify-center text-white font-bold text-lg">
+                        ت
+                    </div>
+                    <span class="font-bold text-deep-blue text-sm md:text-base">وزارة التربية - الجمهورية التونسية</span>
+                </div>
+                <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+                    <a href="#objectives" class="text-slate-600 hover:text-tunisian-green transition">الأهداف</a>
+                    <a href="#introduction" class="text-slate-600 hover:text-tunisian-green transition">المقدمة</a>
+                    <a href="#element1" class="text-slate-600 hover:text-tunisian-green transition">التاريخ وما قبله</a>
+                    <a href="#element2" class="text-slate-600 hover:text-tunisian-green transition">الزراعة</a>
+                    <a href="#element3" class="text-slate-600 hover:text-tunisian-green transition">الكتابة</a>
+                </div>
+                <button onclick="window.print()" class="btn-primary text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    طباعة الدرس
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center pt-16 pattern-bg overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-tunisian-green/10 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-tunisian-red/10 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-clay/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <div class="scroll-reveal revealed">
+                <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full text-tunisian-green font-medium text-sm mb-6 shadow-lg">
+                    <span class="w-2 h-2 bg-tunisian-green rounded-full animate-pulse"></span>
+                    برنامج التاريخ - السنة السابعة أساسي
+                </div>
+                <h1 class="arabic-title text-5xl md:text-7xl lg:text-8xl font-bold gradient-text mb-6 leading-tight">
+                    ظهور الزراعة والكتابة
+                </h1>
+                <p class="text-xl md:text-2xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    رحلة عبقرية عبر الزمن لاستكشاف لحظات تحولت فيها البشرية من الصيد والجمع إلى الاستقرار والحضارة
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <div class="glass-card px-6 py-3 rounded-xl shadow-lg">
+                        <span class="block text-xs text-slate-500">المستوى</span>
+                        <span class="font-bold text-deep-blue">السابعة أساسي</span>
+                    </div>
+                    <div class="glass-card px-6 py-3 rounded-xl shadow-lg">
+                        <span class="block text-xs text-slate-500">المادة</span>
+                        <span class="font-bold text-deep-blue">التاريخ</span>
+                    </div>
+                    <div class="glass-card px-6 py-3 rounded-xl shadow-lg">
+                        <span class="block text-xs text-slate-500">المؤسسة</span>
+                        <span class="font-bold text-deep-blue">إعدادية الخشم سيدي بوزيد</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card inline-block px-8 py-4 rounded-2xl shadow-xl">
+                    <p class="text-slate-700 font-medium">
+                        إعداد الأستاذ: <span class="text-tunisian-green font-bold text-lg">رياض سليمي</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce no-print">
+            <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
+
+        <!-- Objectives Section -->
+        <section id="objectives" class="scroll-reveal">
+            <div class="text-center mb-12">
+                <span class="text-tunisian-green font-bold tracking-wide text-sm uppercase">أهداف الدرس</span>
+                <h2 class="arabic-title text-4xl font-bold text-deep-blue mt-2">ما الذي سنتعلمه في هذا الدرس؟</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-tunisian-green to-clay mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="objective-card glass-card rounded-2xl p-6 shadow-lg text-tunisian-green">
+                    <div class="w-14 h-14 bg-tunisian-green/10 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">الأهداف المعرفية</h3>
+                    <ul class="space-y-2 text-slate-700 text-sm leading-relaxed">
+                        <li class="flex items-start gap-2"><span class="text-tunisian-green mt-1">•</span> التعرف على مراحل ما قبل التاريخ وأهميتها</li>
+                        <li class="flex items-start gap-2"><span class="text-tunisian-green mt-1">•</span> معرفة أهم مناطق ظهور الزراعة في العالم القديم</li>
+                        <li class="flex items-start gap-2"><span class="text-tunisian-green mt-1">•</span> فهم العلاقة بين اكتشاف الزراعة واستقرار الإنسان</li>
+                        <li class="flex items-start gap-2"><span class="text-tunisian-green mt-1">•</span> التعرف على أنواع الكتابة وأماكن اختراعها</li>
+                    </ul>
+                </div>
+                
+                <div class="objective-card glass-card rounded-2xl p-6 shadow-lg text-clay">
+                    <div class="w-14 h-14 bg-clay/10 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">الأهداف المهارية</h3>
+                    <ul class="space-y-2 text-slate-700 text-sm leading-relaxed">
+                        <li class="flex items-start gap-2"><span class="text-clay mt-1">•</span> قراءة وتحليل الخرائط التاريخية</li>
+                        <li class="flex items-start gap-2"><span class="text-clay mt-1">•</span> ترتيب الأحداث التاريخية زمنياً</li>
+                        <li class="flex items-start gap-2"><span class="text-clay mt-1">•</span> مقارنة بين أنواع الكتابة المختلفة</li>
+                        <li class="flex items-start gap-2"><span class="text-clay mt-1">•</span> استنتاج أهمية اكتشاف الزراعة والكتابة</li>
+                    </ul>
+                </div>
+                
+                <div class="objective-card glass-card rounded-2xl p-6 shadow-lg text-deep-blue">
+                    <div class="w-14 h-14 bg-deep-blue/10 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">الأهداف السلوكية</h3>
+                    <ul class="space-y-2 text-slate-700 text-sm leading-relaxed">
+                        <li class="flex items-start gap-2"><span class="text-deep-blue mt-1">•</span> تقدير إنجازات الإنسان القديم</li>
+                        <li class="flex items-start gap-2"><span class="text-deep-blue mt-1">•</span> الاعتزاز بالتراث الحضاري الإنساني</li>
+                        <li class="flex items-start gap-2"><span class="text-deep-blue mt-1">•</span> التعاون والمشاركة في النقاش</li>
+                        <li class="flex items-start gap-2"><span class="text-deep-blue mt-1">•</span> تبني قيم العمل والإبداع</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concepts Section -->
+        <section class="scroll-reveal">
+            <div class="glass-card rounded-3xl p-8 md:p-12 shadow-xl">
+                <div class="text-center mb-10">
+                    <span class="text-clay font-bold tracking-wide text-sm uppercase">المفاهيم الأساسية</span>
+                    <h2 class="arabic-title text-3xl md:text-4xl font-bold text-deep-blue mt-2">شرح المفاهيم</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-gradient-to-br from-tunisian-green/10 to-tunisian-green/5 rounded-2xl p-5 border border-tunisian-green/20">
+                        <h4 class="font-bold text-tunisian-green mb-2">ما قبل التاريخ</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">الفترة الزمنية التي سبقت اختراع الكتابة، حيث لا توجد وثائق مكتوبة ونعتمد على الآثار والحفريات.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-clay/10 to-clay/5 rounded-2xl p-5 border border-clay/20">
+                        <h4 class="font-bold text-clay mb-2">التاريخ</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">الفترة التي بدأت باختراع الكتابة، وتميزت بتوفر مصادر مكتوبة تساعدنا على معرفة الماضي.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-deep-blue/10 to-deep-blue/5 rounded-2xl p-5 border border-deep-blue/20">
+                        <h4 class="font-bold text-deep-blue mb-2">الزراعة</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">نشاط بشري يقوم على استصلاح الأرض وزراعة الحبوب والنباتات لتأمين الغذاء.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-tunisian-red/10 to-tunisian-red/5 rounded-2xl p-5 border border-tunisian-red/20">
+                        <h4 class="font-bold text-tunisian-red mb-2">الكتابة</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">وسيلة تمكن الإنسان من تدوين الأفكار والأحداث والمعارف باستخدام رموز محددة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Introduction Section -->
+        <section id="introduction" class="scroll-reveal">
+            <div class="glass-card rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-tunisian-red via-clay to-tunisian-green"></div>
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-tunisian-red font-bold tracking-wide text-sm uppercase">المقدمة والإشكالية</span>
+                        <h2 class="arabic-title text-3xl md:text-4xl font-bold text-deep-blue mt-2 mb-6">كيف تحول الإنسان من البحث عن طعامه إلى إنتاجه؟</h2>
+                        <div class="space-y-4 text-slate-700 leading-relaxed">
+                            <p>
+                                عاش الإنسان منذ أقدم العصور حياة متنقلة يعتمد فيها على الصيد والإثمار وجمع الثمار، ولم يكن يستطيع التحكم في مصادر غذائه.
+                            </p>
+                            <p>
+                                ومع مرور الزمن، أدرك الإنسان إمكانية زراعة الحبوب وتربية الحيوانات، فاستقر في أماكن ثابتة وبنى أولى المجتمعات الزراعية.
+                            </p>
+                            <p>
+                                كما أن حاجة الإنسان إلى تسجيل المحاصيل والمعاملات والقوانين دفعته إلى اختراع الكتابة، وهو الحدث الذي يمثل بداية التاريخ.
+                            </p>
+                        </div>
+                        <div class="mt-6 bg-tunisian-red/10 border-r-4 border-tunisian-red p-4 rounded-l-xl">
+                            <h4 class="font-bold text-tunisian-red mb-2">الإشكالية</h4>
+                            <p class="text-slate-700">ما هي العوامل التي أدت إلى اكتشاف الزراعة واختراع الكتابة؟ وكأن غيّرا حياة الإنسان وحضارته؟</p>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="aspect-square rounded-3xl bg-gradient-to-br from-sand to-clay/20 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23000000\' fill-opacity=\'0.1\' fill-rule=\'evenodd\'%3E%3Cpath d=\'M0 40L40 0H20L0 20M40 40V20L20 40\'/%3E%3C/g%3E%3C/svg%3E');"></div>
+                            <div class="text-center z-10">
+                                <div class="text-8xl mb-4">🏛️</div>
+                                <p class="font-bold text-deep-blue text-lg">بداية الحضارة الإنسانية</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Element 1: History and Prehistory -->
+        <section id="element1" class="scroll-reveal">
+            <div class="text-center mb-12">
+                <span class="text-deep-blue font-bold tracking-wide text-sm uppercase">العنصر الأول</span>
+                <h2 class="arabic-title text-4xl font-bold text-deep-blue mt-2">التاريخ وما قبل التاريخ</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-deep-blue to-clay mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Timeline -->
+                <div class="glass-card rounded-3xl p-8 shadow-xl">
+                    <h3 class="font-bold text-2xl text-deep-blue mb-8 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-deep-blue text-white rounded-lg flex items-center justify-center">⏳</span>
+                        العصور الزمنية
+                    </h3>
+                    
+                    <div class="relative pr-8">
+                        <div class="absolute right-4 top-0 bottom-0 w-1 timeline-line rounded-full"></div>
+                        
+                        <div class="relative mb-10">
+                            <div class="absolute right-0 top-1 w-8 h-8 bg-tunisian-green rounded-full border-4 border-white shadow-lg flex items-center justify-center">
+                                <span class="text-white text-xs">1</span>
+                            </div>
+                            <div class="mr-12">
+                                <h4 class="font-bold text-tunisian-green text-lg">العصر الحجري القديم</h4>
+                                <p class="text-sm text-slate-500 mb-2">منذ حوالي 2.5 مليون سنة - 12000 ق.م</p>
+                                <ul class="text-slate-700 text-sm space-y-1 leading-relaxed">
+                                    <li>• الإنسان يعيش على الصيد وجمع الثمار</li>
+                                    <li>• استخدام الأدوات الحجرية البدائية</li>
+                                    <li>• حياة تنقّل دائم (البدوية)</li>
+                                    <li>• العيش في الكهوف والملاجئ الطبيعية</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="relative mb-10">
+                            <div class="absolute right-0 top-1 w-8 h-8 bg-clay rounded-full border-4 border-white shadow-lg flex items-center justify-center">
+                                <span class="text-white text-xs">2</span>
+                            </div>
+                            <div class="mr-12">
+                                <h4 class="font-bold text-clay text-lg">العصر الحجري الحديث</h4>
+                                <p class="text-sm text-slate-500 mb-2">حوالي 12000 - 3500 ق.م</p>
+                                <ul class="text-slate-700 text-sm space-y-1 leading-relaxed">
+                                    <li>• اكتشاف الزراعة وتربية الحيوانات</li>
+                                    <li>• صناعة الأدوات الحجرية المصقولة</li>
+                                    <li>• الاستقرار وبناء القرى</li>
+                                    <li>• ظهور الفخار وتحسين الحياة</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="relative">
+                            <div class="absolute right-0 top-1 w-8 h-8 bg-deep-blue rounded-full border-4 border-white shadow-lg flex items-center justify-center">
+                                <span class="text-white text-xs">3</span>
+                            </div>
+                            <div class="mr-12">
+                                <h4 class="font-bold text-deep-blue text-lg">فترة التاريخ</h4>
+                                <p class="text-sm text-slate-500 mb-2">منذ حوالي 3500 ق.م حتى يومنا هذا</p>
+                                <ul class="text-slate-700 text-sm space-y-1 leading-relaxed">
+                                    <li>• اختراع الكتابة في بلاد الرافدين ومصر</li>
+                                    <li>• توفر وثائق مكتوبة تدوّن الأحداث</li>
+                                    <li>• ظهور المدن والدول والحضارات</li>
+                                    <li>• تطور العلوم والفنون والقوانين</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Comparison Table -->
+                <div class="space-y-6">
+                    <div class="glass-card rounded-3xl p-8 shadow-xl">
+                        <h3 class="font-bold text-2xl text-deep-blue mb-6 flex items-center gap-3">
+                            <span class="w-10 h-10 bg-tunisian-green text-white rounded-lg flex items-center justify-center">⚖️</span>
+                            مقارنة بين مرحلتين
+                        </h3>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b-2 border-slate-200">
+                                        <th class="text-right py-3 px-4 text-deep-blue">المعيار</th>
+                                        <th class="text-right py-3 px-4 text-tunisian-green">ما قبل التاريخ</th>
+                                        <th class="text-right py-3 px-4 text-deep-blue">فترة التاريخ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-slate-700">
+                                    <tr class="border-b border-slate-100">
+                                        <td class="py-3 px-4 font-medium">الكتابة</td>
+                                        <td class="py-3 px-4">غير موجودة</td>
+                                        <td class="py-3 px-4">موجودة</td>
+                                    </tr>
+                                    <tr class="border-b border-slate-100">
+                                        <td class="py-3 px-4 font-medium">المصادر</td>
+                                        <td class="py-3 px-4">الآثار والعظام والفخار</td>
+                                        <td class="py-3 px-4">الوثائق والنقوش والمخطوطات</td>
+                                    </tr>
+                                    <tr class="border-b border-slate-100">
+                                        <td class="py-3 px-4 font-medium">طريقة العيش</td>
+                                        <td class="py-3 px-4">صيد وجمع</td>
+                                        <td class="py-3 px-4">زراعة وتجارة وحرف</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-medium">الاستقرار</td>
+                                        <td class="py-3 px-4">تنقل</td>
+                                        <td class="py-3 px-4">استقرار في المدن</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-3xl p-8 shadow-xl bg-gradient-to-br from-tunisian-green/5 to-transparent">
+                        <h4 class="font-bold text-tunisian-green text-lg mb-3">💡 فكرة مهمة</h4>
+                        <p class="text-slate-700 leading-relaxed">
+                            يُعتبر اختراع الكتابة نقطة التحول الأساسية التي فصلت بين عصرين: عصر ما قبل التاريخ الذي نعرفه من خلال الآثار فقط، وعصر التاريخ الذي نستطيع فيه قراءة أفكار وحضارات من سبقونا عبر النصوص المكتوبة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Element 2: Agriculture -->
+        <section id="element2" class="scroll-reveal">
+            <div class="text-center mb-12">
+                <span class="text-tunisian-green font-bold tracking-wide text-sm uppercase">العنصر الثاني</span>
+                <h2 class="arabic-title text-4xl font-bold text-deep-blue mt-2">اكتشاف الزراعة وتطور عيش الإنسان</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-tunisian-green to-clay mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Map -->
+                <div class="lg:col-span-2 glass-card rounded-3xl p-8 shadow-xl">
+                    <h3 class="font-bold text-2xl text-deep-blue mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-tunisian-green text-white rounded-lg flex items-center justify-center">🗺️</span>
+                        أهم مناطق الزراعة في العالم القديم
+                    </h3>
+                    
+                    <div class="relative bg-sky-50 rounded-2xl p-6 overflow-hidden">
+                        <svg viewBox="0 0 800 400" class="w-full h-auto">
+                            <!-- World map simplified -->
+                            <rect width="800" height="400" fill="#E0F2FE" rx="16"/>
+                            
+                            <!-- Africa -->
+                            <path class="map-region" d="M380 180 L420 175 L440 210 L430 260 L400 290 L370 260 L360 220 Z" fill="#FEF3C7" stroke="#D4A373" stroke-width="1.5"/>
+                            
+                            <!-- Europe -->
+                            <path class="map-region" d="M360 100 L430 95 L450 130 L420 170 L380 175 L350 150 Z" fill="#FEF3C7" stroke="#D4A373" stroke-width="1.5"/>
+                            
+                            <!-- Asia -->
+                            <path class="map-region" d="M450 90 L620 85 L680 130 L650 200 L580 210 L500 180 L460 140 Z" fill="#FEF3C7" stroke="#D4A373" stroke-width="1.5"/>
+                            
+                            <!-- Americas -->
+                            <path class="map-region" d="M120 80 L180 75 L200 150 L180 250 L140 300 L100 250 L90 160 Z" fill="#FEF3C7" stroke="#D4A373" stroke-width="1.5"/>
+                            
+                            <!-- Fertile Crescent marker -->
+                            <circle cx="500" cy="165" r="12" fill="#00843D" opacity="0.8"/>
+                            <circle cx="500" cy="165" r="20" fill="#00843D" opacity="0.3" class="animate-pulse"/>
+                            
+                            <!-- Egypt marker -->
+                            <circle cx="430" cy="200" r="10" fill="#E70013" opacity="0.8"/>
+                            
+                            <!-- China marker -->
+                            <circle cx="630" cy="150" r="10" fill="#1E3A5F" opacity="0.8"/>
+                            
+                            <!-- India marker -->
+                            <circle cx="590" cy="190" r="10" fill="#C67C4E" opacity="0.8"/>
+                            
+                            <!-- Mexico marker -->
+                            <circle cx="150" cy="170" r="10" fill="#00843D" opacity="0.8"/>
+                            
+                            <!-- Andes marker -->
+                            <circle cx="170" cy="240" r="10" fill="#C67C4E" opacity="0.8"/>
+                            
+                            <!-- Labels -->
+                            <text x="520" y="155" font-size="12" font-weight="bold" fill="#00843D">الهلال الخصيب</text>
+                            <text x="445" y="195" font-size="11" font-weight="bold" fill="#E70013">مصر</text>
+                            <text x="645" y="145" font-size="11" font-weight="bold" fill="#1E3A5F">الصين</text>
+                            <text x="600" y="185" font-size="11" font-weight="bold" fill="#C67C4E">الهند</text>
+                            <text x="165" y="160" font-size="11" font-weight="bold" fill="#00843D">المكسيك</text>
+                            <text x="185" y="235" font-size="11" font-weight="bold" fill="#C67C4E">الأنديز</text>
+                        </svg>
+                        
+                        <div class="mt-4 grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-tunisian-green"></span> الحبوب والأغنام</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-tunisian-red"></span> القمح والشعير</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-deep-blue"></span> الأرز والدجاج</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-clay"></span> الذرة والبطاطا</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Agriculture details -->
+                <div class="space-y-6">
+                    <div class="glass-card rounded-3xl p-6 shadow-lg section-card">
+                        <h4 class="font-bold text-tunisian-green text-lg mb-3">🌾 في الهلال الخصيب</h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">زراعة القمح والشعير وتربية الماعز والأغنام والبقر. يشمل بلاد الرافدين وسوريا وفلسطين.</p>
+                    </div>
+                    
+                    <div class="glass-card rounded-3xl p-6 shadow-lg section-card">
+                        <h4 class="font-bold text-tunisian-red text-lg mb-3">🌾 في وادي النيل</h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">زراعة القمح والشعير والكتان، واستغلال فيضان النيل لري الأراضي الزراعية.</p>
+                    </div>
+                    
+                    <div class="glass-card rounded-3xl p-6 shadow-lg section-card">
+                        <h4 class="font-bold text-deep-blue text-lg mb-3">🌾 في الصين</h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">زراعة الأرز في مناطق الرطبة، وتربية الدجاج والخنازير، واستخدام الماء في الزراعة.</p>
+                    </div>
+                    
+                    <div class="glass-card rounded-3xl p-6 shadow-lg section-card">
+                        <h4 class="font-bold text-clay text-lg mb-3">🌾 في المكسيك والأنديز</h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">زراعة الذرة والفول السوداني والبطاطا والكاكاو، وتربية اللاما والألبكة.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settlement -->
+            <div class="mt-8 glass-card rounded-3xl p-8 shadow-xl">
+                <h3 class="font-bold text-2xl text-deep-blue mb-6 flex items-center gap-3">
+                    <span class="w-10 h-10 bg-clay text-white rounded-lg flex items-center justify-center">🏘️</span>
+                    استقرار الإنسان وتجمعاته السكانية
+                </h3>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-br from-tunisian-green/10 to-transparent rounded-2xl p-6 border border-tunisian-green/20">
+                        <div class="text-4xl mb-4">🏠</div>
+                        <h4 class="font-bold text-tunisian-green mb-2">الاستقرار في القرى</h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">بفضل الزراعة، أصبح الإنسان يبني منازل دائمة من الطوب والحجارة، ويشكل قرى صغيرة.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-clay/10 to-transparent rounded-2xl p-6 border border-clay/20">
+                        <div class="text-4xl mb-4">👨‍👩‍👧‍👦</div>
+                        <h4 class="font-bold text-clay mb-2">تقسيم العمل</h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">ظهرت مهن جديدة مثل الفلاحة والرعي والصناعة، وتخصص كل إنسان في عمل معين.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-deep-blue/10 to-transparent rounded-2xl p-6 border border-deep-blue/20">
+                        <div class="text-4xl mb-4">⚖️</div>
+                        <h4 class="font-bold text-deep-blue mb-2">ظهور النظام الاجتماعي</h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">تطورت العلاقات الاجتماعية وظهرت قوانين لتنظيم حياة الناس وتوزيع الموارد.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Element 3: Writing -->
+        <section id="element3" class="scroll-reveal">
+            <div class="text-center mb-12">
+                <span class="text-deep-blue font-bold tracking-wide text-sm uppercase">العنصر الثالث</span>
+                <h2 class="arabic-title text-4xl font-bold text-deep-blue mt-2">اختراع الكتابة وأهميته</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-deep-blue to-tunisian-red mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Writing types -->
+                <div class="glass-card rounded-3xl p-8 shadow-xl">
+                    <h3 class="font-bold text-2xl text-deep-blue mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-deep-blue text-white rounded-lg flex items-center justify-center">✍️</span>
+                        أنواع الكتابة وأماكن اختراعها
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="writing-type rounded-2xl p-5 border border-slate-200 cursor-pointer" onclick="toggleDetail(this)">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-tunisian-red text-lg">الكتابة المسمارية</h4>
+                                    <p class="text-sm text-slate-500">بلاد الرافدين - حوالي 3300 ق.م</p>
+                                </div>
+                                <span class="text-slate-400 text-xl">+</span>
+                            </div>
+                            <div class="hidden mt-3 text-sm text-slate-700 leading-relaxed">
+                                كتابة على ألواح من الطين باستخدام قلم مسماري. استخدمها السومريون والبابليون والآشوريون. كانت تسجل المعاملات التجارية والقوانين والنصوص الدينية.
+                            </div>
+                        </div>
+                        
+                        <div class="writing-type rounded-2xl p-5 border border-slate-200 cursor-pointer" onclick="toggleDetail(this)">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-deep-blue text-lg">الكتابة الهيروغليفية</h4>
+                                    <p class="text-sm text-slate-500">مصر - حوالي 3200 ق.م</p>
+                                </div>
+                                <span class="text-slate-400 text-xl">+</span>
+                            </div>
+                            <div class="hidden mt-3 text-sm text-slate-700 leading-relaxed">
+                                كتابة مصرية قديمة تعتمد على الرموز والصور. كتبت على جدران المعابد والمقابر وورق البردي. استخدمت في النصوص الدينية والتاريخية.
+                            </div>
+                        </div>
+                        
+                        <div class="writing-type rounded-2xl p-5 border border-slate-200 cursor-pointer" onclick="toggleDetail(this)">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-tunisian-green text-lg">الكتابة الصينية</h4>
+                                    <p class="text-sm text-slate-500">الصين - حوالي 1200 ق.م</p>
+                                </div>
+                                <span class="text-slate-400 text-xl">+</span>
+                            </div>
+                            <div class="hidden mt-3 text-sm text-slate-700 leading-relaxed">
+                                كتابة تتكون من آلاف الرموز المستقلة (الحروف الصينية). كتبت على عظام الحيوانات ونقش على البرونز ثم على الورق.
+                            </div>
+                        </div>
+                        
+                        <div class="writing-type rounded-2xl p-5 border border-slate-200 cursor-pointer" onclick="toggleDetail(this)">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-clay text-lg">الكتابة الأبجدية</h4>
+                                    <p class="text-sm text-slate-500">الفينيقيون - حوالي 1200 ق.م</p>
+                                </div>
+                                <span class="text-slate-400 text-xl">+</span>
+                            </div>
+                            <div class="hidden mt-3 text-sm text-slate-700 leading-relaxed">
+                                أول كتابة أبجدية في التاريخ، تتكون من حروف تمثل الأصوات. انتقلت من الفينيقيين إلى اليونان ثم الرومان، وهي أساس معظم الأبجديات المعاصرة.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Importance of writing -->
+                <div class="space-y-6">
+                    <div class="glass-card rounded-3xl p-8 shadow-xl h-full">
+                        <h3 class="font-bold text-2xl text-deep-blue mb-6 flex items-center gap-3">
+                            <span class="w-10 h-10 bg-tunisian-red text-white rounded-lg flex items-center justify-center">⭐</span>
+                            أهمية اختراع الكتابة
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-4 bg-white/60 rounded-xl">
+                                <div class="w-10 h-10 bg-tunisian-green/20 rounded-lg flex items-center justify-center flex-shrink-0 text-tunisian-green font-bold">1</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">حفظ المعارف</h4>
+                                    <p class="text-sm text-slate-600">أتاحت الكتابة تدوين العلوم والتجارب ونقلها للأجيال القادمة.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4 p-4 bg-white/60 rounded-xl">
+                                <div class="w-10 h-10 bg-clay/20 rounded-lg flex items-center justify-center flex-shrink-0 text-clay font-bold">2</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">تنظيم الحياة</h4>
+                                    <p class="text-sm text-slate-600">ساعدت في وضع القوانين وسجلات الملكية والمعاملات التجارية.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4 p-4 bg-white/60 rounded-xl">
+                                <div class="w-10 h-10 bg-deep-blue/20 rounded-lg flex items-center justify-center flex-shrink-0 text-deep-blue font-bold">3</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">تطور الحضارات</h4>
+                                    <p class="text-sm text-slate-600">ساهمت في ظهور المدارس والإدارة والدول والإمبراطوريات.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4 p-4 bg-white/60 rounded-xl">
+                                <div class="w-10 h-10 bg-tunisian-red/20 rounded-lg flex items-center justify-center flex-shrink-0 text-tunisian-red font-bold">4</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">بداية التاريخ</h4>
+                                    <p class="text-sm text-slate-600">يمكننا معرفة تفاصيل الحياة القديمة من خلال النصوص المكتوبة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz -->
+        <section class="scroll-reveal no-print">
+            <div class="glass-card rounded-3xl p-8 md:p-12 shadow-xl">
+                <div class="text-center mb-8">
+                    <span class="text-clay font-bold tracking-wide text-sm uppercase">اختبر فهمك</span>
+                    <h2 class="arabic-title text-3xl font-bold text-deep-blue mt-2">أسئلة تفاعلية</h2>
+                </div>
+                
+                <div class="max-w-3xl mx-auto space-y-6" id="quiz-container">
+                    <div class="quiz-question bg-white/70 rounded-2xl p-6 shadow-sm">
+                        <p class="font-bold text-slate-800 mb-4">1. ما الحدث الذي يمثل بداية فترة التاريخ؟</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, false)" class="w-full text-right p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition text-sm">اكتشاف النار</button>
+                            <button onclick="checkAnswer(this, true)" class="w-full text-right p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition text-sm">اختراع الكتابة</button>
+                            <button onclick="checkAnswer(this, false)" class="w-full text-right p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition text-sm">تدجين الحيوانات</button>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question bg-white/70 rounded-2xl p-6 shadow-sm">
+                        <p class="font-bold text-slate-800 mb-4">2. أي من المناطق التالية تُعرف بالهلال الخصيب؟</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, false)" class="w-full text-right p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition text-sm">وادي النيل</button>
+                            <button onclick="checkAnswer(this, true)" class="w-full text-right p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition text-sm">بلاد الرافدين وسوريا وفلسطين</button>
+                            <button onclick="checkAnswer(this, false)" class="w-full text-right p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition text-sm">شمال الصين</button>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question bg-white/70 rounded-2xl p-6 shadow-sm">
+                        <p class="font-bold text-slate-800 mb-4">3. ما أول كتابة أبجدية في التاريخ؟</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, false)" class="w-full text-right p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition text-sm">الكتابة المسمارية</button>
+                            <button onclick="checkAnswer(this, false)" class="w-full text-right p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition text-sm">الكتابة الهيروغليفية</button>
+                            <button onclick="checkAnswer(this, true)" class="w-full text-right p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition text-sm">الكتابة الفينيقية</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="quiz-result" class="hidden text-center mt-8 p-6 rounded-2xl bg-tunisian-green/10 border border-tunisian-green/30">
+                    <p class="font-bold text-tunisian-green text-xl">أحسنت! استمر في التعلم 📚</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="scroll-reveal">
+            <div class="glass-card rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-tunisian-green via-clay to-deep-blue"></div>
+                
+                <div class="text-center mb-10">
+                    <span class="text-deep-blue font-bold tracking-wide text-sm uppercase">الخاتمة</span>
+                    <h2 class="arabic-title text-4xl font-bold text-deep-blue mt-2">خلاصة الدرس</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="text-center p-6">
+                        <div class="w-16 h-16 bg-tunisian-green/10 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">🌾</div>
+                        <h3 class="font-bold text-tunisian-green mb-2">الزراعة</h3>
+                        <p class="text-sm text-slate-600">غيرت طريقة عيش الإنسان من التنقل إلى الاستقرار وبناء المجتمعات.</p>
+                    </div>
+                    <div class="text-center p-6">
+                        <div class="w-16 h-16 bg-deep-blue/10 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">✍️</div>
+                        <h3 class="font-bold text-deep-blue mb-2">الكتابة</h3>
+                        <p class="text-sm text-slate-600">أتاحت تدوين المعارف ووضع القوانين ويمثل اختراعها بداية التاريخ.</p>
+                    </div>
+                    <div class="text-center p-6">
+                        <div class="w-16 h-16 bg-clay/10 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">🏛️</div>
+                        <h3 class="font-bold text-clay mb-2">الحضارة</h3>
+                        <p class="text-sm text-slate-600">هذان الاكتشافان كانا الأساس لظهور أولى الحضارات الإنسانية.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-tunisian-green/10 via-clay/10 to-deep-blue/10 rounded-2xl p-8 text-center">
+                    <p class="text-lg text-slate-700 leading-relaxed font-medium">
+                        إن اكتشاف الزراعة واختراع الكتابة يُعدان من أعظم الإنجازات في تاريخ البشرية، فقد مهدا الطريق لظهور الحضارات وانتشار المعرفة، ولا يزال تأثيرهما واضحاً في حياتنا المعاصرة.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-deep-blue text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 text-center md:text-right">
+                <div>
+                    <h4 class="font-bold text-xl mb-4">معلومات الدرس</h4>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li>المستوى: السابعة أساسي</li>
+                        <li>المادة: التاريخ</li>
+                        <li>الوحدة: ظهور الزراعة والكتابة</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-xl mb-4">المؤسسة</h4>
+                    <p class="text-slate-300 text-sm">إعدادية الخشم</p>
+                    <p class="text-slate-300 text-sm">سيدي بوزيد - الجمهورية التونسية</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-xl mb-4">إعداد</h4>
+                    <p class="text-slate-300 text-sm">الأستاذ: رياض سليمي</p>
+                    <p class="text-slate-300 text-sm mt-2">© 2025 - جميع الحقوق محفوظة</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center">
+                <p class="text-slate-400 text-sm">وزارة التربية - الجمهورية التونسية</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // Toggle writing details
+        function toggleDetail(element) {
+            const detail = element.querySelector('div:last-child');
+            const icon = element.querySelector('span:last-child');
+            
+            if (detail.classList.contains('hidden')) {
+                detail.classList.remove('hidden');
+                icon.textContent = '−';
+            } else {
+                detail.classList.add('hidden');
+                icon.textContent = '+';
+            }
+        }
+
+        // Quiz functionality
+        let correctAnswers = 0;
+        let totalAnswered = 0;
+
+        function checkAnswer(button, isCorrect) {
+            const questionDiv = button.closest('.quiz-question');
+            const buttons = questionDiv.querySelectorAll('button');
+            
+            if (button.classList.contains('answered')) return;
+            
+            buttons.forEach(btn => {
+                btn.classList.add('answered');
+                btn.disabled = true;
+            });
+            
+            if (isCorrect) {
+                button.classList.remove('hover:bg-slate-50');
+                button.classList.add('bg-tunisian-green/20', 'border-tunisian-green', 'text-tunisian-green', 'font-bold');
+                correctAnswers++;
+            } else {
+                button.classList.remove('hover:bg-slate-50');
+                button.classList.add('bg-tunisian-red/20', 'border-tunisian-red', 'text-tunisian-red');
+                
+                // Highlight correct answer
+                buttons.forEach(btn => {
+                    if (btn.onclick.toString().includes('true')) {
+                        btn.classList.add('bg-tunisian-green/20', 'border-tunisian-green', 'text-tunisian-green');
+                    }
+                });
+            }
+            
+            totalAnswered++;
+            
+            if (totalAnswered === 3) {
+                const resultDiv = document.getElementById('quiz-result');
+                resultDiv.classList.remove('hidden');
+                resultDiv.querySelector('p').textContent = `أحسنت! لقد أجبت بشكل صحيح على ${correctAnswers} من 3 أسئلة 🎓`;
+            }
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+                                                                                                     </html>
